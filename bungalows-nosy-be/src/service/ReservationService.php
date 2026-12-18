@@ -34,7 +34,7 @@ class ReservationService {
         $fin = $reservation['depart'];
         $bungalowId = $reservation['id_bungalow'];
 
-        $reservationsChevauchantes = $this->reservationModel->getReservationQuiSeChevauchent($debut, $fin, $bungalowId);
+        $reservationsChevauchantes = $this->reservationModel->getReservationsQuiSeChevauchent($debut, $fin, $bungalowId);
         if (!empty($reservationsChevauchantes)) {
             throw new \Exception("Il y a des dates de reservation qui se chevauchent pour ce bungalow.");
         }
