@@ -1,0 +1,11 @@
+{
+  "name": "itu/bungalows-nosy-be",
+  "description": "TP Flight PHP : règles métier d'une réservation de bungalows",
+  "require": {
+    "php": ">=8.1",
+    "flightphp/core": "^3.0"
+  },
+  "autoload": {
+    "psr-4": { "Bungalows\\": "src/" }
+  }
+}
