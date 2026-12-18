@@ -16,7 +16,7 @@ class ReservationService {
         
         $debut = $reservation['arrivee'];
         $fin = $reservation['depart'];
-        $bungalowId = $reservation['bungalowId'];
+        $bungalowId = $reservation['id_bungalow'];
 
         $reservationsChevauchantes = $this->reservationModel->getReservationQuiSeChevauchent($debut, $fin, $bungalowId);
         if (!empty($reservationsChevauchantes)) {
