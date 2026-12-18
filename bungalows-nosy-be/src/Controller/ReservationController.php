@@ -18,12 +18,7 @@ class ReservationController
 
     public function creerDevis(): void
     {
-        $saisie = function_exists('demande')
-            ? \demande()
-            : $this->extraireDemande((array) Flight::request()->data->getData());
-        $dateJour = function_exists('jourDuFormulaire')
-            ? \jourDuFormulaire()
-            : (string) (Flight::request()->data->jour ?: date('Y-m-d'));
+        [$saisie, $dateJour] = $this->extraireContexteRequete();
 
         try {
             $evaluation = $this->reservationService->evaluerDevis($saisie, $dateJour);
@@ -58,6 +53,98 @@ class ReservationController
                 ],
             ]);
         }
+    }
+
+    public function reserver(): void
+    {
+        [$saisie, $dateJour] = $this->extraireContexteRequete();
+
+        try {
+            $enregistree = $this->reservationService->enregistrerReservation($saisie, $dateJour);
+            $id = (int) ($enregistree['id'] ?? 0);
+            $verse = number_format((int) ($enregistree['verse'] ?? 0), 0, ',', ' ');
+            $net = number_format((int) ($enregistree['net'] ?? 0), 0, ',', ' ');
+
+            \page([
+                'saisie'  => $saisie,
+                'jour'    => $dateJour,
+                'message' => [
+                    'type'  => 'ok',
+                    'texte' => sprintf(
+                        'Réservation n°%d confirmée (net : %s Ar, acompte versé : %s Ar).',
+                        $id,
+                        $net,
+                        $verse
+                    ),
+                ],
+            ]);
+        } catch (Throwable $e) {
+            \page([
+                'saisie'  => $saisie,
+                'jour'    => $dateJour,
+                'message' => [
+                    'type'  => 'erreur',
+                    'texte' => 'Réservation refusée : ' . $e->getMessage(),
+                ],
+            ]);
+        }
+    }
+
+    public function annuler(int|string $id): void
+    {
+        $dateJour = function_exists('jourDuFormulaire')
+            ? \jourDuFormulaire()
+            : (string) (Flight::request()->data->jour ?: date('Y-m-d'));
+
+        try {
+            $idStr = (string) $id;
+            if (!ctype_digit($idStr) || (int) $idStr <= 0) {
+                throw new \Exception('Réservation introuvable.');
+            }
+
+            $resultat = $this->reservationService->annulerReservation((int) $idStr, $dateJour);
+            $penalite = number_format($resultat['penalite'], 0, ',', ' ');
+            $remboursement = number_format($resultat['remboursement'], 0, ',', ' ');
+            $resteDu = number_format($resultat['reste_du'], 0, ',', ' ');
+
+            \page([
+                'jour'    => $dateJour,
+                'message' => [
+                    'type'  => 'ok',
+                    'texte' => sprintf(
+                        'Réservation n°%d annulée (pénalité %d %% : %s Ar, remboursement : %s Ar, reste dû : %s Ar).',
+                        $resultat['id'],
+                        $resultat['pourcentage'],
+                        $penalite,
+                        $remboursement,
+                        $resteDu
+                    ),
+                ],
+            ]);
+        } catch (Throwable $e) {
+            \page([
+                'jour'    => $dateJour,
+                'message' => [
+                    'type'  => 'erreur',
+                    'texte' => 'Annulation refusée : ' . $e->getMessage(),
+                ],
+            ]);
+        }
+    }
+
+    /**
+     * @return array{0: array<string, int|string>, 1: string}
+     */
+    private function extraireContexteRequete(): array
+    {
+        $saisie = function_exists('demande')
+            ? \demande()
+            : $this->extraireDemande((array) Flight::request()->data->getData());
+        $dateJour = function_exists('jourDuFormulaire')
+            ? \jourDuFormulaire()
+            : (string) (Flight::request()->data->jour ?: date('Y-m-d'));
+
+        return [$saisie, $dateJour];
     }
 
     /**
