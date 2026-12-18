@@ -95,3 +95,19 @@ CREATE TABLE IF NOT EXISTS politique_remise (
     departage      TEXT    NOT NULL DEFAULT 'LONGUE_DUREE'
                            CHECK (departage IN ('LONGUE_DUREE', 'FIDELITE', 'MAX_POURCENTAGE'))
 );
+
+CREATE TABLE IF NOT EXISTS regle_sejour_minimal (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    code            TEXT    NOT NULL UNIQUE, -- 'NOEL_NOUVEL_AN', 'HAUTE_SAISON', 'DEFAUT'
+    nuits_min       INTEGER NOT NULL CHECK (nuits_min >= 1),
+    priorite        INTEGER NOT NULL DEFAULT 100,
+    debut_mmdd      TEXT,    -- optionnel, ex. '12-24'
+    fin_mmdd        TEXT,    -- optionnel, ex. '01-01'
+    saison_cible    TEXT,    -- optionnel, ex. 'haute'
+    actif           INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
+);
+
+INSERT OR IGNORE INTO regle_sejour_minimal (code, nuits_min, priorite, debut_mmdd, fin_mmdd, saison_cible, actif) VALUES
+    ('NOEL_NOUVEL_AN', 5, 1, '12-24', '01-01', NULL,    1),
+    ('HAUTE_SAISON',   3, 2, NULL,    NULL,    'haute', 1),
+    ('DEFAUT',         1, 3, NULL,    NULL,    NULL,    1);
