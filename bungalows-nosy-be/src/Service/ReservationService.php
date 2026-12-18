@@ -40,7 +40,15 @@ class ReservationService {
         }
     }
 
+    public function verifierPresenceAdulte($reservation){
+        $adultes = (int) ($reservation['adultes'] ?? 0);
+        if ($adultes < 1) {
+            throw new Exception("Il doit y avoir au moins un adulte dans la réservation.");
+        }
+    }
+
     public function insererReservation($reservation) {
+        $this->verifierPresenceAdulte($reservation);
         $this->verifierDureeSejour($reservation);
         //valider la date de reservation
         $this->validerDateReservation($reservation);
