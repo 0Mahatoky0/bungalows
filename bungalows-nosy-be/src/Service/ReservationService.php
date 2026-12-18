@@ -4,14 +4,17 @@ declare(strict_types=1);
 namespace Bungalows\Service;
 
 use Bungalows\Dates;
+use Bungalows\Model\BungalowsModel;
 use Bungalows\Model\ReservationModel;
 use Exception;
 
 class ReservationService {
     private $reservationModel;
+    private $bungalowModel;
 
     public function __construct() {
         $this->reservationModel = new ReservationModel();
+        $this->bungalowModel = new BungalowsModel();
     }
 
     public function validerDateReservation($reservation) {
@@ -26,10 +29,29 @@ class ReservationService {
         }
     }
 
+    public function validerCapaciteBungalow($reservation) {
+        $bungalow = $this->bungalowModel->getById($reservation["id_bungalow"]);
+
+        if($bungalow == null) {
+            throw new Exception("Bungalow introuvable");
+        }
+
+        //verifier la capacite du bungalow
+        $capaciteBungalow = $bungalow["capacite"];
+        $nbEnfant = $reservation["enfants"] == null ? 0: (int) $reservation["enfants"] ;
+        $nbAdulte = $reservation["enfants"] == null ? 0: (int) $reservation["adultes"] ;
+        $nbPersonneTotal = $nbAdulte + ceil($nbEnfant/2);
+
+        if($capaciteBungalow < $nbPersonneTotal) {
+            throw new Exception("Le bungalow ne peut pas suporter ce nombre de presonne . : [bungalow :" . $capaciteBungalow  . "  /  nbTotal : " . $nbPersonneTotal);
+        }
+    }
+
     public function insererReservation($reservation) {
     
         //valider la date de reservation
         $this->validerDateReservation($reservation);
+        $this->validerCapaciteBungalow($reservation);
 
         $debut = $reservation['arrivee'];
         $fin = $reservation['depart'];
