@@ -12,4 +12,17 @@ class ReservationService {
         $this->reservationModel = new ReservationModel();
     }
 
+    public function insererReservation($reservation) {
+        
+        $debut = $reservation['arrivee'];
+        $fin = $reservation['depart'];
+        $bungalowId = $reservation['bungalowId'];
+
+        $reservationsChevauchantes = $this->reservationModel->getReservationQuiSeChevauchent($debut, $fin, $bungalowId);
+        if (!empty($reservationsChevauchantes)) {
+            throw new \Exception("Il y a des dates de reservation qui se chevauchent pour ce bungalow.");
+        }
+
+        $this->reservationModel->saveReservation($reservation);
+    }
 }
