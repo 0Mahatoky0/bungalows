@@ -26,8 +26,22 @@ class ReservationService {
         }
     }
 
+    public function verifierDureeSejour($reservation) {
+        $arrivee = $reservation["arrivee"];
+        $depart  = $reservation["depart"];
+
+        $dureeSejour = Dates::nuits($arrivee, $depart);
+        if ($dureeSejour > 30) {
+            throw new Exception("La durée du séjour est d'au plus 30 nuits , actuel : ".count($dureeSejour)." nuits.");
+        }
+
+        if ($dureeSejour < 0) {
+            throw new Exception("La date fin du sejour devrait etre superieure a la date d'arrivee.");
+        }
+    }
+
     public function insererReservation($reservation) {
-    
+        $this->verifierDureeSejour($reservation);
         //valider la date de reservation
         $this->validerDateReservation($reservation);
 
