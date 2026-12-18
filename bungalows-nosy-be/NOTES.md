@@ -15,6 +15,8 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+Utilisation de l'architecture MVC
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
