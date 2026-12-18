@@ -43,7 +43,7 @@ CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depar
 CREATE TABLE IF NOT EXISTS saison (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     nom        TEXT    NOT NULL UNIQUE,
-    majoration INTEGER NOT NULL CHECK (majoration > 0) -- ex. 150, 120, 100 (%)
+    majoration INTEGER NOT NULL CHECK (majoration > 0) 
 );
 
 CREATE TABLE IF NOT EXISTS jour_saison (

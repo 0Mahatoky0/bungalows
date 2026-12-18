@@ -33,7 +33,7 @@ class RemiseLongueDureeModel extends BaseModel
             return 0;
         }
 
-        return (int) floor(($sousTotal * $pourcentage / 100) + 0.5);
+        return intdiv($sousTotal * $pourcentage + 50, 100);
     }
 
     public function resoudreRemise(int $nbNuits, int $sousTotal): array

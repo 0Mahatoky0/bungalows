@@ -6,7 +6,6 @@ namespace Bungalows\Service;
 
 use Bungalows\Dates;
 use Bungalows\Model\BungalowsModel;
-use Bungalows\Model\RemiseLongueDureeModel;
 use Bungalows\Model\ReservationModel;
 use Exception;
 
@@ -14,13 +13,16 @@ class ReservationService
 {
     private ReservationModel $reservationModel;
     private BungalowsModel $bungalowModel;
-    private RemiseLongueDureeModel $remiseModel;
+    private TarificationService $tarificationService;
 
-    public function __construct()
-    {
-        $this->reservationModel = new ReservationModel();
-        $this->bungalowModel = new BungalowsModel();
-        $this->remiseModel = new RemiseLongueDureeModel();
+    public function __construct(
+        ?ReservationModel $reservationModel = null,
+        ?BungalowsModel $bungalowModel = null,
+        ?TarificationService $tarificationService = null
+    ) {
+        $this->reservationModel = $reservationModel ?? new ReservationModel();
+        $this->bungalowModel = $bungalowModel ?? new BungalowsModel();
+        $this->tarificationService = $tarificationService ?? new TarificationService($this->bungalowModel);
     }
 
     public function validerDateReservation(array $reservation): void
@@ -58,7 +60,7 @@ class ReservationService
         return $bungalow;
     }
 
-    public function insererReservation(array $reservation): int
+    public function insererReservation(array $reservation, ?string $dateJour = null): int
     {
         $this->validerDateReservation($reservation);
         $bungalow = $this->validerCapaciteBungalow($reservation);
@@ -74,25 +76,21 @@ class ReservationService
             throw new Exception('Il y a des dates de réservation qui se chevauchent pour ce bungalow.');
         }
 
-        $nbNuits = max(1, (int) Dates::ecartJours($debut, $fin));
-        $prixBase = (int) $bungalow['prix_base'];
-        $sousTotal = $prixBase * $nbNuits;
-
-        $tauxLongue = $this->remiseModel->getPourcentagePourNuits($nbNuits);
-        $remiseAriary = $this->remiseModel->calculerMontantRemise($sousTotal, $tauxLongue);
-        $net = max(0, $sousTotal - $remiseAriary);
+        $tarif = $this->tarificationService->calculerTarifReservation($reservation, $dateJour, $bungalow);
+        $nbNuits = max(1, (int) $tarif['nb_nuits']);
+        $net = (int) $tarif['net'];
 
         $adultes = max(1, (int) ($reservation['adultes'] ?? 1));
         $taxe = 2000 * $adultes * min($nbNuits, 7);
         $verse = (int) min($net, ceil(($net * 0.30) / 1000) * 1000);
 
-        $payload = $reservation + [
+        $payload = [
             'statut'  => 'CONFIRMEE',
             'net'     => $net,
             'taxe'    => $taxe,
             'verse'   => $verse,
             'cree_le' => date('c'),
-        ];
+        ] + $reservation;
 
         return $this->reservationModel->saveReservation($payload);
     }
