@@ -1,0 +1,13 @@
+- [ok] conception base saison
+  - id
+  - nom
+  - majoration
+- jour_saison
+  - id
+  - id_saison
+  - debut
+  - fin
+- [ok] model saison
+- saisonservice getsaision(reservation)
+  - boucle
+  - select * from saison where au moin une jour est dans le saison haute 

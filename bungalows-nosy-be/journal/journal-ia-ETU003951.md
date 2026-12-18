@@ -16,12 +16,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N°  | Heure | Outil et modèle    | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-| --- | ----- | ------------------ | ------------------------------ | ------------------------------------- | ----------------- | ------------------------------------------- | -------------- |
-| 0   | 12h56 | Gemini , mode auto | Generer saveReservation        | gardée                                |                   | Relecture                                   | `70e88b5`      |
-| 1   |       |                    |                                |                                       |                   |                                             |                |
-| 2   |       |                    |                                |                                       |                   |                                             |                |
-| 3   |       |                    |                                |                                       |                   |                                             |                |
+| N°  | Heure | Outil et modèle    | Demande (résumé en une phrase)                                     | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit                             |
+| --- | ----- | ------------------ | ------------------------------------------------------------------ | ------------------------------------- | ----------------- | ------------------------------------------- | ------------------------------------------ |
+| 0   | 12h56 | Gemini , mode auto | Generer saveReservation                                            | gardée                                |                   | Relecture                                   | `70e88b5`                                  |
+| 1   | 14h48 | Gemini 4 hydrogen  | Ameliorer la classe BaseModel pour avoir un findAll general        | gardée                                |                   | Relecture                                   | `9bfa35286b2310915cea417933086b63d08845ce` |
+| 2   | 14h50 | Gemini 4 hydrogen  | Générer les models pour les nouvelles tables de gestion de remises | gardée                                |                   | Relecture                                   | `20f29fe`                                  |
+| 3   | 15h26 | Gemini 4 hydrogen  | Refactorisation                                                    | gardée                                |                   | Jeu d'essai                                 | `8067b23d7cd8567808e6af6d7ed5d7d4079091ce` |
+| 4   | 15h37 | Gemini 4 hydrogen  | Fusionner et mettre a jour une branche en retard                   | gardée                                |                   | Jeu d'essai                                 | `3cd96365bb5382df5861280368ce75804a1bef8c` |
+| 5   | 15h54 | Gemini 4 hydrogen  | Mettre en place /devis                                             | gardée                                |                   | Jeu d'essai                                 | `7e3f6b813601169878987a40ec7646241f1313b9` |
 
 ## Bilan personnel (trois à cinq lignes)
 
