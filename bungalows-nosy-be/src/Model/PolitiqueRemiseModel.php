@@ -1,42 +1,35 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bungalows\Model;
+
+use PDO;
 
 class PolitiqueRemiseModel extends BaseModel
 {
-    protected $nomTable = 'politique_remise';
-
-    public function getPolitique()
+    /**
+     * @return array{cumul_autorise: int, departage: string}
+     */
+    public function getPolitique(): array
     {
-        $stmt = $this->getDb()->query('SELECT * FROM politique_remise WHERE id = 1');
-        return $stmt->fetch();
-    }
+        $stmt = $this->getDb()->query(
+            'SELECT cumul_autorise, departage
+             FROM politique_remise
+             WHERE id = 1'
+        );
+        $row = $stmt ? $stmt->fetch(PDO::FETCH_ASSOC) : false;
 
-    public function savePolitiqueRemise(array $politique): int
-    {
-        $id = (int) ($politique['id'] ?? 1);
-        $cumulAutorise = (int) ($politique['cumul_autorise'] ?? 0);
-        $departage = (string) ($politique['departage'] ?? 'LONGUE_DUREE');
+        if (!is_array($row)) {
+            return [
+                'cumul_autorise' => 0,
+                'departage'      => 'LONGUE_DUREE',
+            ];
+        }
 
-        $sql = '
-            INSERT INTO politique_remise (
-                id,
-                cumul_autorise,
-                departage
-            ) VALUES (
-                :id,
-                :cumul_autorise,
-                :departage
-            )
-        ';
-
-        $stmt = $this->getDb()->prepare($sql);
-        $stmt->execute([
-            ':id' => $id,
-            ':cumul_autorise' => $cumulAutorise,
-            ':departage' => $departage,
-        ]);
-
-        return (int) $this->getDb()->lastInsertId();
+        return [
+            'cumul_autorise' => (int) ($row['cumul_autorise'] ?? 0),
+            'departage'      => (string) ($row['departage'] ?? 'LONGUE_DUREE'),
+        ];
     }
 }

@@ -1,50 +1,49 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bungalows\Model;
+
+use PDO;
 
 class RemiseFideliteModel extends BaseModel
 {
-    protected $nomTable = 'remise_fidelite';
-
-    public function getRemisePourSejours(int $sejours)
+    public function compterSejoursTermines(string $emailNormalise, string $dateJour): int
     {
         $stmt = $this->getDb()->prepare(
-            'SELECT * FROM remise_fidelite WHERE sejours_min <= :sejours ORDER BY sejours_min DESC LIMIT 1'
+            "SELECT COUNT(*)
+             FROM reservation
+             WHERE statut = 'CONFIRMEE'
+               AND depart <= :jour
+               AND lower(trim(email)) = :email"
         );
         $stmt->execute([
-            ':sejours' => $sejours,
+            ':jour'  => $dateJour,
+            ':email' => $emailNormalise,
         ]);
 
-        return $stmt->fetch();
+        return (int) $stmt->fetchColumn();
     }
 
-    public function saveRemiseFidelite(array $remise): int
+    /**
+     * @return array{pourcentage: int, bloque_si_haute: int, priorite: int}|null
+     */
+    public function getReglePourSejours(int $nbTermines): ?array
     {
-        $bloqueSiHaute = (int) ($remise['bloque_si_haute'] ?? 1);
-        $priorite = (int) ($remise['priorite'] ?? 50);
+        if ($nbTermines <= 0) {
+            return null;
+        }
 
-        $sql = '
-            INSERT INTO remise_fidelite (
-                sejours_min,
-                pourcentage,
-                bloque_si_haute,
-                priorite
-            ) VALUES (
-                :sejours_min,
-                :pourcentage,
-                :bloque_si_haute,
-                :priorite
-            )
-        ';
+        $stmt = $this->getDb()->prepare(
+            'SELECT pourcentage, bloque_si_haute, priorite
+             FROM remise_fidelite
+             WHERE sejours_min <= :nb_termines
+             ORDER BY sejours_min DESC, pourcentage DESC
+             LIMIT 1'
+        );
+        $stmt->execute([':nb_termines' => $nbTermines]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        $stmt = $this->getDb()->prepare($sql);
-        $stmt->execute([
-            ':sejours_min' => (int) $remise['sejours_min'],
-            ':pourcentage' => (int) $remise['pourcentage'],
-            ':bloque_si_haute' => $bloqueSiHaute,
-            ':priorite' => $priorite,
-        ]);
-
-        return (int) $this->getDb()->lastInsertId();
+        return $row ?: null;
     }
 }

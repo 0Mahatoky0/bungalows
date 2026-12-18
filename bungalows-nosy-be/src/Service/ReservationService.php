@@ -68,7 +68,7 @@ class ReservationService
         $bungalowId = (int) $reservation['id_bungalow'];
 
         $reservationsChevauchantes = $this->reservationModel
-            ->getReservationsQuiSeChevauchent($debut, $fin, $bungalowId);
+            ->getReservationQuiSeChevauchent($debut, $fin, $bungalowId);
 
         if (!empty($reservationsChevauchantes)) {
             throw new Exception('Il y a des dates de réservation qui se chevauchent pour ce bungalow.');
