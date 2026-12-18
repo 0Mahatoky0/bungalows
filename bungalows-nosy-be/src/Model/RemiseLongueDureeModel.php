@@ -1,46 +1,49 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bungalows\Model;
+
+use PDO;
 
 class RemiseLongueDureeModel extends BaseModel
 {
-    protected $nomTable = 'remise_longue_duree';
-
-    public function getRemisePourDuree(int $nuits)
+    public function getPourcentagePourNuits(int $nbNuits): int
     {
-        $stmt = $this->getDb()->prepare(
-            'SELECT * FROM remise_longue_duree WHERE nuits_min <= :nuits ORDER BY nuits_min DESC LIMIT 1'
-        );
-        $stmt->execute([
-            ':nuits' => $nuits,
-        ]);
+        if ($nbNuits <= 0) {
+            return 0;
+        }
 
-        return $stmt->fetch();
+        $stmt = $this->getDb()->prepare(
+            'SELECT pourcentage
+             FROM remise_longue_duree
+             WHERE nuits_min <= :nb_nuits
+             ORDER BY nuits_min DESC, pourcentage DESC
+             LIMIT 1'
+        );
+        $stmt->execute([':nb_nuits' => $nbNuits]);
+        $taux = $stmt->fetchColumn();
+
+        return $taux !== false ? (int) $taux : 0;
     }
 
-    public function saveRemiseLongueDuree(array $remise): int
+    public function calculerMontantRemise(int $sousTotal, int $pourcentage): int
     {
-        $priorite = (int) ($remise['priorite'] ?? 100);
+        if ($sousTotal <= 0 || $pourcentage <= 0) {
+            return 0;
+        }
 
-        $sql = '
-            INSERT INTO remise_longue_duree (
-                nuits_min,
-                pourcentage,
-                priorite
-            ) VALUES (
-                :nuits_min,
-                :pourcentage,
-                :priorite
-            )
-        ';
+        return (int) floor(($sousTotal * $pourcentage / 100) + 0.5);
+    }
 
-        $stmt = $this->getDb()->prepare($sql);
-        $stmt->execute([
-            ':nuits_min' => (int) $remise['nuits_min'],
-            ':pourcentage' => (int) $remise['pourcentage'],
-            ':priorite' => $priorite,
-        ]);
+    public function resoudreRemise(int $nbNuits, int $sousTotal): array
+    {
+        $pourcentage = $this->getPourcentagePourNuits($nbNuits);
+        $montant = $this->calculerMontantRemise($sousTotal, $pourcentage);
 
-        return (int) $this->getDb()->lastInsertId();
+        return [
+            'pourcentage' => $pourcentage,
+            'montant'     => $montant,
+        ];
     }
 }
