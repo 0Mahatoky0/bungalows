@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | R1 , R3  | R2 , R4 |
-| 2 | | |
+| 2 | R5 -> R7| R8 -> R12 |
 | 3 | | |
 
 ## Architecture choisie
