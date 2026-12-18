@@ -1,26 +1,43 @@
 <?php
+declare(strict_types=1);
 
 namespace Bungalows\Controller;
 
-use Bungalows\Service;
+use Bungalows\Service\ReservationService;
 use Flight;
+use Throwable;
 
-class ReservationController {
-    private $reservationService;
+class ReservationController
+{
+    private ReservationService $reservationService;
 
     public function __construct()
     {
-        $this->reservationService = new Service\ReservationService();
+        $this->reservationService = new ReservationService();
     }
 
-    public function creerDevis()
+    public function creerDevis(): void
     {
+        $data = (array) Flight::request()->data->getData();
+
         try {
-            $this->reservationService->insererReservation(Flight::request()->data->getData());
-            echo "Réservation insérée avec succès.";
-        } catch (\Exception $e) {
-            echo "Erreur lors de l'insertion de la réservation : " . $e->getMessage();
+            $this->reservationService->insererReservation($data);
+
+            \page([
+                'saisie' => $data,
+                'message' => [
+                    'type' => 'ok',
+                    'texte' => 'Réservation insérée avec succès.',
+                ],
+            ]);
+        } catch (Throwable $e) {
+            \page([
+                'saisie' => $data,
+                'message' => [
+                    'type' => 'erreur',
+                    'texte' => 'Erreur lors de l’insertion de la réservation : ' . $e->getMessage(),
+                ],
+            ]);
         }
     }
-
 }
