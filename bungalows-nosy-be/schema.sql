@@ -38,3 +38,20 @@ CREATE TABLE reservation (
     CHECK (depart > arrivee)
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+
+CREATE TABLE IF NOT EXISTS saison (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom        TEXT    NOT NULL UNIQUE,
+    majoration INTEGER NOT NULL CHECK (majoration > 0) -- ex. 150, 120, 100 (%)
+);
+
+CREATE TABLE IF NOT EXISTS jour_saison (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_saison INTEGER NOT NULL,
+    debut     TEXT    NOT NULL CHECK (debut GLOB '[0-1][0-9]-[0-3][0-9]'), -- format MM-DD
+    fin       TEXT    NOT NULL CHECK (fin   GLOB '[0-1][0-9]-[0-3][0-9]'), -- format MM-DD
+    FOREIGN KEY (id_saison) REFERENCES saison (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_jour_saison_id_saison ON jour_saison (id_saison);
