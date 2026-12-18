@@ -15,13 +15,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure  | Niveau | Tâche réalisée                 | Hash du commit                             | Jeu d'essai vérifié      | Remarque |
-| --- | -------------- | ------ | ------------------------------ | ------------------------------------------ | ------------------------ | -------- |
-| 0   | 18/12 13h30    | 1      | Contrôle de date (R2)          | `e9b5ddf`                                  | Ylan 3/5 : refus         |          |
-| 1   | 18/12 13h46    | 1      | Contrôle nombre nuit (R4)      | `85b9267`                                  | Vanille 5/5 : refus      |          |
-| 2   | 18/12 13h49    | 1      | Contrôle au moin 1 adulte (R4) | `01b0131`                                  | Test adulte = 0  : refus |          |
-| 3   | 18/12<br>15h16 | 2      | Remise de longue duree (R8)    | `352c328d3bde1a5a3e9952d6476831da6c8fd5e2` |                          |          |
-| 4   | 18/12<br>15h37 | 2      | R8 -> R12                      | `3cd96365bb5382df5861280368ce75804a1bef8c` |                          |          |
+| N°  | Date et heure      | Niveau | Tâche réalisée                 | Hash du commit                             | Jeu d'essai vérifié        | Remarque |
+| --- | ------------------ | ------ | ------------------------------ | ------------------------------------------ | -------------------------- | -------- |
+| 0   | 18/12 13h30        | 1      | Contrôle de date (R2)          | `e9b5ddf`                                  | Ylan 3/5 : refus           |          |
+| 1   | 18/12 13h46        | 1      | Contrôle nombre nuit (R4)      | `85b9267`                                  | Vanille 5/5 : refus        |          |
+| 2   | 18/12 13h49        | 1      | Contrôle au moin 1 adulte (R4) | `01b0131`                                  | Test adulte = 0  : refus   |          |
+| 3   | 18/12<br>15h16     | 2      | Remise de longue duree (R8)    | `352c328d3bde1a5a3e9952d6476831da6c8fd5e2` |                            |          |
+| 4   | 18/12<br>15h37     | 2      | R8 -> R12                      | `3cd96365bb5382df5861280368ce75804a1bef8c` |                            |          |
+| 5   | 18/12<br>15h54<br> | 2      | Faire afficher le devis        | `7e3f6b813601169878987a40ec7646241f1313b9` | Test avec des donees perso |          |
 
 ## Relectures croisées
 
