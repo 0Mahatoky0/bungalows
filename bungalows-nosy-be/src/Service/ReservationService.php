@@ -1,4 +1,5 @@
-<?php 
+<?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Service;
@@ -8,23 +9,26 @@ use Bungalows\Model\BungalowsModel;
 use Bungalows\Model\ReservationModel;
 use Exception;
 
-class ReservationService {
+class ReservationService
+{
     private $reservationModel;
     private $bungalowModel;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->reservationModel = new ReservationModel();
         $this->bungalowModel = new BungalowsModel();
     }
 
-    public function validerDateReservation($reservation) {
+    public function validerDateReservation($reservation)
+    {
         $arrivee = $reservation["arrivee"];
         $depart  = $reservation["depart"];
 
-        if(Dates::lire($arrivee) == null || Dates::lire($depart) == null) {
+        if (Dates::lire($arrivee) == null || Dates::lire($depart) == null) {
             throw new Exception("Date arriver et depart obligatoire.");
         }
-        if(Dates::ecartJours($arrivee,$depart) < 0 ) {
+        if (Dates::ecartJours($arrivee, $depart) < 0) {
             throw new Exception("Date depart doit etre superieur au date d arrive");
         }
     }
@@ -62,5 +66,5 @@ class ReservationService {
             throw new \Exception("Il y a des dates de reservation qui se chevauchent pour ce bungalow.");
         }
         $this->reservationModel->saveReservation($reservation);
-    }    
+    }
 }

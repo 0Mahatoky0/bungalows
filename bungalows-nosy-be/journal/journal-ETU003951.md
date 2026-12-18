@@ -15,12 +15,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
-| N°  | Date et heure | Niveau | Tâche réalisée            | Hash du commit | Jeu d'essai vérifié | Remarque                              |
-| --- | ------------- | ------ | ------------------------- | -------------- | ------------------- | ------------------------------------- |
-| 0   | 18/12 10h50   | 1      | Contrôle de capacité (R3) | `a1b2c3d`      | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1   |               |        |                           |                |                     |                                       |
-| 2   |               |        |                           |                |                     |                                       |
-| 3   |               |        |                           |                |                     |                                       |
+| N°  | Date et heure | Niveau | Tâche réalisée                 | Hash du commit | Jeu d'essai vérifié      | Remarque |
+| --- | ------------- | ------ | ------------------------------ | -------------- | ------------------------ | -------- |
+| 0   | 18/12 13h30   | 1      | Contrôle de date (R2)          | `e9b5ddf`      | Ylan 3/5 : refus         |          |
+| 1   | 18/12 13h46   | 1      | Contrôle nombre nuit (R4)      | `85b9267`      | Vanille 5/5 : refus      |          |
+| 2   | 18/12 13h49   | 1      | Contrôle au moin 1 adulte (R4) | `01b0131`      | Test adulte = 0  : refus |          |
+| 3   |               |        |                                |                |                          |          |
 
 ## Relectures croisées
 
