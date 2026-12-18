@@ -25,4 +25,19 @@ class ReservationService {
             throw new Exception("Date depart doit etre superieur au date d arrive");
         }
     }
+    public function insererReservation($reservation) {
+    
+        //valider la date de reservation
+        $this->validerDateReservation($reservation);
+
+        $debut = $reservation['arrivee'];
+        $fin = $reservation['depart'];
+        $bungalowId = $reservation['id_bungalow'];
+
+        $reservationsChevauchantes = $this->reservationModel->getReservationQuiSeChevauchent($debut, $fin, $bungalowId);
+        if (!empty($reservationsChevauchantes)) {
+            throw new \Exception("Il y a des dates de reservation qui se chevauchent pour ce bungalow.");
+        }
+        $this->reservationModel->saveReservation($reservation);
+    }    
 }
