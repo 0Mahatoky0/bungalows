@@ -16,9 +16,9 @@ class BaseModel
         return $this->db;
     }
 
-    public function __construct()
+    public function __construct(?PDO $db = null)
     {
-        $this->db = Base::ouvrir();
+        $this->db = $db ?? Base::ouvrir();
     }
 
     private function verifierNomTable(): void

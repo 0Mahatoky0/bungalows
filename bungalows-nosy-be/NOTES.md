@@ -7,9 +7,9 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | R1, R3 | R2, R4 |
-| 2 | R5 → R7 | R8 → R12 |
-| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
+| 1 | R1 , R3  | R2 , R4 |
+| 2 | R5 -> R7| R8 -> R12 |
+| 3 | | R13 - R14 - R15 |
 
 ## Architecture choisie
 

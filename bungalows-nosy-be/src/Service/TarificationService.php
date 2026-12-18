@@ -14,6 +14,7 @@ use Bungalows\Model\RemiseLongueDureeModel;
 use Bungalows\Model\SaisonModel;
 use Bungalows\Model\TaxeSejourModel;
 use Exception;
+use PDO;
 
 class TarificationService
 {
@@ -34,16 +35,18 @@ class TarificationService
         ?PolitiqueRemiseModel $politiqueModel = null,
         ?RegleSejourMinimalModel $regleSejourMinimalModel = null,
         ?TaxeSejourModel $taxeSejourModel = null,
-        ?RegleAcompteModel $regleAcompteModel = null
+        ?RegleAcompteModel $regleAcompteModel = null,
+        ?PDO $db = null
     ) {
-        $this->bungalowModel = $bungalowModel ?? new BungalowsModel();
-        $this->saisonModel = $saisonModel ?? new SaisonModel();
-        $this->longueDureeModel = $longueDureeModel ?? new RemiseLongueDureeModel();
-        $this->fideliteModel = $fideliteModel ?? new RemiseFideliteModel();
-        $this->politiqueModel = $politiqueModel ?? new PolitiqueRemiseModel();
-        $this->regleSejourMinimalModel = $regleSejourMinimalModel ?? new RegleSejourMinimalModel();
-        $this->taxeSejourModel = $taxeSejourModel ?? new TaxeSejourModel();
-        $this->regleAcompteModel = $regleAcompteModel ?? new RegleAcompteModel();
+        $this->bungalowModel = $bungalowModel ?? new BungalowsModel($db);
+        $sharedDb = $db ?? $this->bungalowModel->getDb();
+        $this->saisonModel = $saisonModel ?? new SaisonModel($sharedDb);
+        $this->longueDureeModel = $longueDureeModel ?? new RemiseLongueDureeModel($sharedDb);
+        $this->fideliteModel = $fideliteModel ?? new RemiseFideliteModel($sharedDb);
+        $this->politiqueModel = $politiqueModel ?? new PolitiqueRemiseModel($sharedDb);
+        $this->regleSejourMinimalModel = $regleSejourMinimalModel ?? new RegleSejourMinimalModel($sharedDb);
+        $this->taxeSejourModel = $taxeSejourModel ?? new TaxeSejourModel($sharedDb);
+        $this->regleAcompteModel = $regleAcompteModel ?? new RegleAcompteModel($sharedDb);
     }
 
     public function calculerTarifReservation(
