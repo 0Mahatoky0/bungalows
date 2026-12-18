@@ -24,8 +24,8 @@
 
 ## Étiquettes de fin de niveau posées par moi
 
-| Niveau | Étiquette Git | Hash |
-|---|---|---|
-| 1 | `niveau-1` | `febba01 ` |
-| 2 | niveau-1 | 5b17de6  |
-| 3 | | |
+| Niveau | Étiquette Git | Hash      |
+| ------ | ------------- | --------- |
+| 1      | `niveau-1`    | `febba01` |
+| 2      | `niveau-2`    | `5b17de6` |
+| 3      | `niveau-3`    | `ade024a` |
