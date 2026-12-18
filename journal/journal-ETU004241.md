@@ -8,11 +8,12 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 13h06 | 1 | Validation des dates (R1) | `6a69715181656dd57fa4ff9883cf83d31e694c08` | pas de teste atente du controller     | ok valider  |
-| 2 | 18/12 13h49 | 1 | Contrôle de capacité et d'adulte (R3) | `5adae166e535da3e1edd0c1f4b62e153b8c8c9d3` | 1 adulte 2 enfant donne  2 personne ,et valide pour le bugalow a capcite 2 maispour 3 enfant non, |  |
-| 3 | 18/12 14h30 | 1 | conception saision | `aac02425bbe90d9b446c7d8f530c1462a41349d4` |  | conception |
-| 4 | 18/12 15h20 | 2 | Saison de chaque nuit (R5) | `167d54083d81fecb004c5e92a6cabdf048aa1183` | ajouter fonction pour recuperer la sasions d une nuit precis    | ` |
-| 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `3daa7589f9e4610f2245e7e6520a1e41da651d9c` | ajouter fonction pour calculer le tarif et le prix de s weekend   |  |
+| 1 | 18/12 13h06 | 1 | Validation des dates (R1) | `6a69715181656dd57fa4ff9883cf83d31e694c08` | pas de test, attente du contrôleur | ok, à valider |
+| 2 | 18/12 13h49 | 1 | Contrôle de capacité et d'adulte (R3) | `5adae166e535da3e1edd0c1f4b62e153b8c8c9d3` | 1 adulte + 2 enfants = 2 places (valide pour capacité 2) ; 3 enfants refusé | |
+| 3 | 18/12 14h30 | 1 | Conception des saisons | `aac02425bbe90d9b446c7d8f530c1462a41349d4` | | conception |
+| 4 | 18/12 15h20 | 2 | Saison de chaque nuit (R5) | `167d54083d81fecb004c5e92a6cabdf048aa1183` | ajout fonction récupération saison d'une nuit précise | |
+| 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `3daa7589f9e4610f2245e7e6520a1e41da651d9c` | ajout fonction calcul tarif et majoration week-end | vérifier l'horodatage dans `git log` |
+| 6 | 18/12 15h29 | 2 | Séjour minimal avec DB (R7) | `de63af12c8aa07e92d9d663d6984658f2a42c372` | branche `feat/saijourmin` — avec DB | commit `843a95b05e35b11a28caa82521f744f47cbeb832` juste avant |
 
 ## Relectures croisées
 
