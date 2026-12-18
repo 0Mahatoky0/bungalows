@@ -19,9 +19,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N°  | Heure | Outil et modèle    | Demande (résumé en une phrase)                                     | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit                             |
 | --- | ----- | ------------------ | ------------------------------------------------------------------ | ------------------------------------- | ----------------- | ------------------------------------------- | ------------------------------------------ |
 | 0   | 12h56 | Gemini , mode auto | Generer saveReservation                                            | gardée                                |                   | Relecture                                   | `70e88b5`                                  |
-| 1   | 14h48 | Gemini hydrogen 4  | Ameliorer la classe BaseModel pour avoir un findAll general        | gardée                                |                   | Relecture                                   | `9bfa35286b2310915cea417933086b63d08845ce` |
-| 2   | 14h50 | Gemini hydrogen 4  | Générer les models pour les nouvelles tables de gestion de remises | gardée                                |                   | Relecture                                   | `20f29fe`                                  |
-| 3   |       |                    |                                                                    |                                       |                   |                                             |                                            |
+| 1   | 14h48 | Gemini 4 hydrogen  | Ameliorer la classe BaseModel pour avoir un findAll general        | gardée                                |                   | Relecture                                   | `9bfa35286b2310915cea417933086b63d08845ce` |
+| 2   | 14h50 | Gemini 4 hydrogen  | Générer les models pour les nouvelles tables de gestion de remises | gardée                                |                   | Relecture                                   | `20f29fe`                                  |
+| 3   | 15h26 | Gemini 4 hydrogen  | Refactorisation                                                    | gardée                                |                   | Jeu d'essai                                 | `8067b23d7cd8567808e6af6d7ed5d7d4079091ce` |
 
 ## Bilan personnel (trois à cinq lignes)
 
