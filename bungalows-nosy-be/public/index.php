@@ -1,12 +1,17 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Controller\ReservationController;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
+Flight::set('flight.debug', true);
+Flight::set('flight.log_errors', true);
 
 /**
  * Affiche la page. Variables transmises à la vue (toutes facultatives) :
@@ -51,6 +56,7 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', [ReservationController::class, 'creerDevis']);
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
