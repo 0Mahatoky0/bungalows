@@ -78,8 +78,8 @@ class ReservationModel extends BaseModel
         $stmt = $this->getDb()->prepare($sql);
         $stmt->execute([
             ':id_bungalow'   => (int) $reservation['id_bungalow'],
-            ':nom_client'    => (string) $reservation['nom_client'],
-            ':email'         => (string) $reservation['email'],
+            ':nom_client'    => (string) ($reservation['nom_client'] ?? ''),
+            ':email'         => (string) ($reservation['email'] ?? ''),
             ':arrivee'       => (string) $reservation['arrivee'],
             ':depart'        => (string) $reservation['depart'],
             ':adultes'       => $adultes,
@@ -95,5 +95,23 @@ class ReservationModel extends BaseModel
         ]);
 
         return (int) $this->getDb()->lastInsertId();
+    }
+
+    public function annulerReservation(int $id, int $penalite, int $remboursement, string $annuleeLe): void
+    {
+        $stmt = $this->getDb()->prepare(
+            "UPDATE reservation
+             SET statut = 'ANNULEE',
+                 penalite = :penalite,
+                 remboursement = :remboursement,
+                 annulee_le = :annulee_le
+             WHERE id = :id"
+        );
+        $stmt->execute([
+            ':penalite'      => $penalite,
+            ':remboursement' => $remboursement,
+            ':annulee_le'    => $annuleeLe,
+            ':id'            => $id,
+        ]);
     }
 }
