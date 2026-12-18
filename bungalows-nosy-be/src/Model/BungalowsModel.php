@@ -4,6 +4,8 @@ namespace Bungalows\Model;
 
 class BungalowsModel extends BaseModel
 {
+    protected $nomTable = 'bungalow';
+
     public function getById($id) {
         $stmt = $this->getDb()->prepare('SELECT * FROM bungalow WHERE id = :id');
 
