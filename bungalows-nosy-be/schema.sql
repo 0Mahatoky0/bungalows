@@ -55,3 +55,43 @@ CREATE TABLE IF NOT EXISTS jour_saison (
 );
 
 CREATE INDEX IF NOT EXISTS idx_jour_saison_id_saison ON jour_saison (id_saison);
+
+
+CREATE TABLE IF NOT EXISTS remise_longue_duree (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    nuits_min   INTEGER NOT NULL UNIQUE CHECK (nuits_min >= 1),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    priorite    INTEGER NOT NULL DEFAULT 100
+);
+
+CREATE TABLE IF NOT EXISTS remise_fidelite (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    sejours_min      INTEGER NOT NULL UNIQUE CHECK (sejours_min >= 1),
+    pourcentage      INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    bloque_si_haute  INTEGER NOT NULL DEFAULT 1 CHECK (bloque_si_haute IN (0, 1)),
+    priorite         INTEGER NOT NULL DEFAULT 50
+);
+
+CREATE TABLE IF NOT EXISTS taxe_sejour (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    montant_par_adulte  INTEGER NOT NULL CHECK (montant_par_adulte >= 0),
+    nuits_max           INTEGER NOT NULL CHECK (nuits_max >= 1),
+    exonere_enfants     INTEGER NOT NULL DEFAULT 1 CHECK (exonere_enfants IN (0, 1)),
+    remisable           INTEGER NOT NULL DEFAULT 0 CHECK (remisable IN (0, 1)),
+    actif               INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS regle_acompte (
+    id                   INTEGER PRIMARY KEY AUTOINCREMENT,
+    pourcentage          INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100), 
+    arrondi_multiple     INTEGER NOT NULL CHECK (arrondi_multiple >= 1),         
+    delai_jours_complet  INTEGER NOT NULL CHECK (delai_jours_complet >= 0),      
+    actif                INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
+);
+
+CREATE TABLE IF NOT EXISTS politique_remise (
+    id             INTEGER PRIMARY KEY CHECK (id = 1),
+    cumul_autorise INTEGER NOT NULL DEFAULT 0 CHECK (cumul_autorise IN (0, 1)),
+    departage      TEXT    NOT NULL DEFAULT 'LONGUE_DUREE'
+                           CHECK (departage IN ('LONGUE_DUREE', 'FIDELITE', 'MAX_POURCENTAGE'))
+);
