@@ -1,4 +1,4 @@
-# Journal de bord individuel
+clear# Journal de bord individuel
 
 **Nom et prénom :** NOM Prénom
 **Numéro étudiant :** ETU0000

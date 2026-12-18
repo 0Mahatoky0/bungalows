@@ -1,19 +1,21 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Mahatoky RAKOTONDRAFARA (A) et Manou RAKOTOARINIA (B)
+**Groupe / classe :** A
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | R1 , R3  | R2 , R4 |
 | 2 | | |
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+
+Utilisation de l'architecture MVC
 
 ## Cas limites repérés (au moins 5)
 
